@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeForge Hackathon 2026 — Registration</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2330;
+    --border: #2a313c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --add: #3fb950;
+    --add-dim: #2ea043;
+    --del: #f85149;
+    --accent: #58a6ff;
+    --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  a { color: var(--accent); }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* ---------- Terminal hero ---------- */
+  .terminal {
+    margin-top: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+  .terminal-title {
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .terminal-body {
+    padding: 22px 20px 26px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .terminal-line { white-space: pre-wrap; word-break: break-word; min-height: 1.5em; }
+  .terminal-line .prompt { color: var(--add); }
+  .terminal-line .path { color: var(--accent); }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--text);
+    margin-left: 2px;
+    vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 22px 0 6px;
+  }
+  .hero-title .hash { color: var(--muted); font-weight: 400; }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0 0 4px;
+    max-width: 56ch;
+  }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+  }
+  .badge.open { color: var(--add); border-color: rgba(63,185,80,0.35); background: rgba(63,185,80,0.08); }
+  .badge.age { color: #d29922; border-color: rgba(210,153,34,0.35); background: rgba(210,153,34,0.08); }
+
+  /* ---------- Section headers ---------- */
+  .section { margin-top: 56px; }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .section-eyebrow::before { content: "// "; color: var(--border); }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+
+  /* ---------- Heads ---------- */
+  .heads-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 620px) { .heads-grid { grid-template-columns: 1fr; } }
+  .head-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .head-card .avatar {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 15px;
+    color: #0d1117;
+    background: var(--accent);
+    margin-bottom: 12px;
+  }
+  .head-card .name { font-weight: 600; font-size: 15px; }
+  .head-card .role {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--add);
+    margin-top: 3px;
+  }
+
+  /* ---------- Form (diff style) ---------- */
+  .diff-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .diff-header {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  form { padding: 6px 0; }
+  .field-row {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: start;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .field-row .plus { color: var(--add); font-family: var(--mono); padding-top: 9px; }
+  .field-inner label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field-inner label .key { color: var(--accent); }
+  .field-inner label .req { color: var(--del); margin-left: 2px; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+  }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .radio-group { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 2px; }
+  .radio-group label {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text);
+    display: flex; align-items: center; gap: 7px;
+    cursor: pointer;
+  }
+  .radio-group input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+  .submit-row { padding: 18px 16px 22px; }
+  button#submitBtn {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--add);
+    color: #05170a;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s;
+  }
+  button#submitBtn:hover { background: var(--add-dim); }
+  button#submitBtn:active { transform: scale(0.98); }
+  button#submitBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* ---------- console output (errors / success) ---------- */
+  #consoleOut {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    display: none;
+    white-space: pre-wrap;
+  }
+  #consoleOut.err {
+    display: block;
+    background: rgba(248,81,73,0.08);
+    border: 1px solid rgba(248,81,73,0.35);
+    color: #ffb4ae;
+  }
+  #consoleOut.ok {
+    display: block;
+    background: rgba(63,185,80,0.08);
+    border: 1px solid rgba(63,185,80,0.35);
+    color: #8ee0a0;
+  }
+
+  /* ---------- commit log (roster) ---------- */
+  .log-toggle {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .log-toggle:hover { border-color: var(--accent); }
+  #logPanel { margin-top: 16px; display: none; }
+  .log-entry {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13.5px;
+  }
+  .log-entry:last-child { border-bottom: none; }
+  .log-hash { font-family: var(--mono); color: var(--muted); font-size: 12px; }
+  .log-name { font-weight: 600; }
+  .log-college { color: var(--muted); font-size: 12.5px; }
+  .log-empty { padding: 16px; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="terminal-title">codeforge — registration.sh</span>
+    </div>
+    <div class="terminal-body" id="terminalBody"></div>
+  </div>
+
+  <h1 class="hero-title"><span class="hash">#</span> CodeForge Hackathon 2026</h1>
+  <p class="hero-sub">A weekend build sprint for students who'd rather ship something than talk about it. Solo or squad, pick a track, register below.</p>
+  <div class="badge-row">
+    <span class="badge open">● registrations open</span>
+    <span class="badge age">⚠ 18+ only</span>
+  </div>
+
+  <!-- Organizers -->
+  <div class="section">
+    <p class="section-eyebrow">maintainers</p>
+    <h2 class="section-title">Hackathon Heads</h2>
+    <div class="heads-grid">
+      <div class="head-card">
+        <div class="avatar">C</div>
+        <div class="name">Chinmay</div>
+        <div class="role">hackathon head</div>
+      </div>
+      <div class="head-card">
+        <div class="avatar">A</div>
+        <div class="name">Ashuthosh</div>
+        <div class="role">hackathon head</div>
+      </div>
+      <div class="head-card">
+        <div class="avatar">A</div>
+        <div class="name">Aarush Gaurav</div>
+        <div class="role">hackathon head</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration form -->
+  <div class="section">
+    <p class="section-eyebrow">git add registrant</p>
+    <h2 class="section-title">Register</h2>
+
+    <div class="diff-panel">
+      <div class="diff-header">diff --registration new-entrant.yaml</div>
+      <form id="regForm" novalidate>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">full_name</span><span class="req">*</span></label>
+            <input type="text" id="fullName" required placeholder="Your full name">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">date_of_birth</span><span class="req">*</span></label>
+            <input type="date" id="dob" required>
+            <div class="hint">You must be 18 or older on the day you register.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">email</span><span class="req">*</span></label>
+            <input type="email" id="email" required placeholder="you@college.edu">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">phone</span><span class="req">*</span></label>
+            <input type="tel" id="phone" required placeholder="10-digit mobile number">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">college</span><span class="req">*</span></label>
+            <input type="text" id="college" required placeholder="College / university name">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">entry_mode</span></label>
+            <div class="radio-group">
+              <label><input type="radio" name="mode" value="solo" checked> solo</label>
+              <label><input type="radio" name="mode" value="team"> team</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row" id="teamNameRow" style="display:none;">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">team_name</span></label>
+            <input type="text" id="teamName" placeholder="Your team's name">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">track</span></label>
+            <select id="track">
+              <option value="open">open innovation</option>
+              <option value="ai-ml">AI / ML</option>
+              <option value="web">web & mobile</option>
+              <option value="fintech">fintech</option>
+              <option value="hardware">hardware / IoT</option>
+              <option value="social-good">social good</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="plus">+</span>
+          <div class="field-inner">
+            <label><span class="key">github</span></label>
+            <input type="text" id="github" placeholder="github.com/username (optional)">
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" id="submitBtn">git commit -m "register"</button>
+          <div id="consoleOut"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Roster -->
+  <div class="section">
+    <p class="section-eyebrow">git log --oneline</p>
+    <h2 class="section-title">Registered so far</h2>
+    <button class="log-toggle" id="logToggle">show commit log</button>
+    <div id="logPanel" class="diff-panel"></div>
+  </div>
+
+  <footer>
+    CodeForge Hackathon 2026 — organized by Chinmay, Ashuthosh & Aarush Gaurav · registration data is stored for all organizers to view
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  // ---- terminal boot sequence ----
+  const lines = [
+    { text: '$ ./init_codeforge --hackathon 2026', prompt: true, delay: 0 },
+    { text: 'status: registrations OPEN', delay: 550 },
+    { text: 'eligibility: participants must be 18+', delay: 900 },
+    { text: 'heads: chinmay, ashuthosh, aarush_gaurav', delay: 1250 },
+  ];
+  const body = document.getElementById('terminalBody');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeLine(lineObj, cb) {
+    const el = document.createElement('div');
+    el.className = 'terminal-line';
+    body.appendChild(el);
+    const full = lineObj.text;
+    if (reduced) {
+      el.textContent = full;
+      cb();
+      return;
+    }
+    let i = 0;
+    const speed = 18;
+    function step() {
+      el.textContent = full.slice(0, i);
+      i++;
+      if (i <= full.length) {
+        setTimeout(step, speed);
+      } else {
+        cb();
+      }
+    }
+    step();
+  }
+
+  function runBoot(idx) {
+    if (idx >= lines.length) {
+      const cur = document.createElement('span');
+      cur.className = 'cursor';
+      body.appendChild(cur);
+      return;
+    }
+    setTimeout(() => {
+      typeLine(lines[idx], () => runBoot(idx + 1));
+    }, idx === 0 ? 0 : 120);
+  }
+  runBoot(0);
+
+  // ---- team name toggle ----
+  const modeRadios = document.querySelectorAll('input[name="mode"]');
+  const teamRow = document.getElementById('teamNameRow');
+  modeRadios.forEach(r => r.addEventListener('change', () => {
+    teamRow.style.display = document.querySelector('input[name="mode"]:checked').value === 'team' ? 'grid' : 'none';
+  }));
+
+  // ---- age calc ----
+  function calcAge(dobStr) {
+    const dob = new Date(dobStr);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    return age;
+  }
+
+  // ---- form submit ----
+  const form = document.getElementById('regForm');
+  const out = document.getElementById('consoleOut');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function showConsole(msg, ok) {
+    out.textContent = msg;
+    out.className = ok ? 'ok' : 'err';
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    out.className = '';
+    out.textContent = '';
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const dob = document.getElementById('dob').value;
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const college = document.getElementById('college').value.trim();
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    const teamName = document.getElementById('teamName').value.trim();
+    const track = document.getElementById('track').value;
+    const github = document.getElementById('github').value.trim();
+
+    if (!fullName || !dob || !email || !phone || !college) {
+      showConsole('ERR_MISSING_FIELDS: fill in every required field before committing.', false);
+      return;
+    }
+
+    const age = calcAge(dob);
+    if (isNaN(age) || age < 0 || age > 110) {
+      showConsole('ERR_INVALID_DOB: please enter a valid date of birth.', false);
+      return;
+    }
+    if (age < 18) {
+      showConsole('ERR_AGE_RESTRICTION: registrants must be 18 years or older. This hackathon does not accept entrants under 18.', false);
+      return;
+    }
+
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 7) {
+      showConsole('ERR_INVALID_PHONE: enter a valid phone number.', false);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'committing...';
+
+    const id = 'registration:' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    const record = {
+      fullName, email, phone, college, mode,
+      teamName: mode === 'team' ? teamName : '',
+      track, github,
+      registeredAt: new Date().toISOString()
+    };
+
+    try {
+      const res = await window.storage.set(id, JSON.stringify(record), true);
+      if (!res) throw new Error('storage returned null');
+      showConsole('OK: registration committed ✓  (' + fullName + ' — ' + college + ')\nyou are on the roster. see you at the hackathon.', true);
+      form.reset();
+      teamRow.style.display = 'none';
+      loadLog(); // refresh roster if it's open
+    } catch (err) {
+      showConsole('ERR_STORAGE_FAILED: could not save your registration. please try again.', false);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'git commit -m "register"';
+    }
+  });
+
+  // ---- roster / commit log ----
+  const logToggle = document.getElementById('logToggle');
+  const logPanel = document.getElementById('logPanel');
+  let logOpen = false;
+  let loadedOnce = false;
+
+  logToggle.addEventListener('click', async () => {
+    logOpen = !logOpen;
+    logPanel.style.display = logOpen ? 'block' : 'none';
+    logToggle.textContent = logOpen ? 'hide commit log' : 'show commit log';
+    if (logOpen) await loadLog();
+  });
+
+  async function loadLog() {
+    if (!logOpen && loadedOnce) return;
+    logPanel.innerHTML = '<div class="diff-header">recent registrations</div>';
+    try {
+      const listRes = await window.storage.list('registration:', true);
+      const keys = (listRes && listRes.keys) ? listRes.keys : [];
+      if (keys.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'log-empty';
+        empty.textContent = 'no commits yet — be the first to register.';
+        logPanel.appendChild(empty);
+        loadedOnce = true;
+        return;
+      }
+      const entries = [];
+      for (const k of keys) {
+        try {
+          const r = await window.storage.get(k, true);
+          if (r && r.value) entries.push(JSON.parse(r.value));
+        } catch (_) { /* skip unreadable entry */ }
+      }
+      entries.sort((a, b) => new Date(b.registeredAt) - new Date(a.registeredAt));
+      entries.forEach((e, i) => {
+        const row = document.createElement('div');
+        row.className = 'log-entry';
+        const hash = document.createElement('span');
+        hash.className = 'log-hash';
+        hash.textContent = (entries.length - i).toString(16).padStart(4, '0');
+        const mid = document.createElement('span');
+        mid.innerHTML = '<span class="log-name">' + escapeHtml(e.fullName || 'unknown') + '</span>';
+        const college = document.createElement('span');
+        college.className = 'log-college';
+        college.textContent = e.college || '';
+        row.appendChild(hash);
+        row.appendChild(mid);
+        row.appendChild(college);
+        logPanel.appendChild(row);
+      });
+      loadedOnce = true;
+    } catch (err) {
+      logPanel.innerHTML += '<div class="log-empty">could not load the roster right now.</div>';
+    }
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+})();
+</script>
+
+</body>
+</html>
